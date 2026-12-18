@@ -62,14 +62,14 @@ let actual = null;
 function temaInicial() {
   const guardado = localStorage.getItem('panel.tema');
   if (guardado) return guardado;
-  return matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
+  return 'light';
 }
 
 function aplicarTema(t) {
   document.documentElement.dataset.theme = t;
   localStorage.setItem('panel.tema', t);
   document.querySelector('meta[name="theme-color"]')
-    ?.setAttribute('content', t === 'dark' ? '#0d0f14' : '#f4f5f8');
+    ?.setAttribute('content', t === 'dark' ? '#1c1a15' : '#f1ece0');
   const label = document.querySelector('.theme-toggle__label');
   if (label) label.textContent = t === 'dark' ? 'Modo oscuro' : 'Modo claro';
 }
