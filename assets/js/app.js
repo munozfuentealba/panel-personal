@@ -50,15 +50,12 @@ const dom = {
   main: document.querySelector('.main'),
   titulo: document.getElementById('viewTitle'),
   subtitulo: document.getElementById('viewSubtitle'),
-  cajaTitulo: document.querySelector('.topbar__title'),
-  sidebar: document.getElementById('sidebar'),
-  scrim: document.getElementById('scrim'),
+  cajaTitulo: document.getElementById('colhead'),
   topWeather: document.getElementById('topWeather'),
 };
 
 let clima = { datos: [], error: null, cargando: true };
 let actual = null;
-let indicador;
 
 /* ─── Tema ────────────────────────────────────────────────────────── */
 
@@ -91,15 +88,8 @@ function initTema() {
 /* ─── Navegación ──────────────────────────────────────────────────── */
 
 function construirNav() {
-  indicador = el('span', { class: 'nav__indicator' });
-  dom.nav.append(indicador);
-
-  let grupoPrev = null;
+  // V4: pestañas horizontales (sin grupos ni indicador deslizante).
   for (const s of SECCIONES) {
-    if (s.grupo !== grupoPrev) {
-      dom.nav.append(el('div', { class: 'nav__group' }, s.grupo));
-      grupoPrev = s.grupo;
-    }
     dom.nav.append(el('a', {
       class: 'nav__item',
       href: `#/${s.id}`,
@@ -113,28 +103,9 @@ function construirNav() {
 function marcarActivo(id) {
   const items = dom.nav.querySelectorAll('.nav__item');
   items.forEach((n) => n.classList.toggle('is-active', n.dataset.sec === id));
-
+  // La pestaña activa se centra en la barra desplazable.
   const activo = dom.nav.querySelector('.nav__item.is-active');
-  if (!activo) return;
-  // El indicador se desliza al item activo: transición sobre transform.
-  indicador.style.setProperty('--sec', porId(id).color);
-  indicador.style.transform =
-    `translateY(${activo.offsetTop + (activo.offsetHeight - 20) / 2}px) scaleY(1)`;
-  requestAnimationFrame(() => indicador.classList.add('is-ready'));
-}
-
-function cerrarMenu() {
-  dom.sidebar.classList.remove('is-open');
-  dom.scrim.classList.remove('is-visible');
-  setTimeout(() => { dom.scrim.hidden = true; }, 280);
-}
-
-function abrirMenu() {
-  dom.scrim.hidden = false;
-  requestAnimationFrame(() => {
-    dom.sidebar.classList.add('is-open');
-    dom.scrim.classList.add('is-visible');
-  });
+  if (activo) activo.scrollIntoView({ inline: 'center', block: 'nearest', behavior: 'smooth' });
 }
 
 /* ─── Clima en la barra superior ──────────────────────────────────── */
@@ -210,7 +181,6 @@ async function navegar() {
   const primera = actual === null;
   actual = sec;
   marcarActivo(sec.id);
-  cerrarMenu();
 
   const cambiarCabecera = () => {
     dom.titulo.textContent = sec.nombre;
@@ -286,14 +256,8 @@ async function init() {
   // Reanuda el respaldo en archivo si el permiso sigue vigente.
   iniciarRespaldo(await import('./store.js'));
 
-  document.getElementById('navOpen').addEventListener('click', abrirMenu);
-  document.getElementById('navClose').addEventListener('click', cerrarMenu);
-  dom.scrim.addEventListener('click', cerrarMenu);
   addEventListener('hashchange', navegar);
   addEventListener('resize', () => actual && marcarActivo(actual.id));
-  addEventListener('keydown', (e) => {
-    if (e.key === 'Escape') cerrarMenu();
-  });
 
   avisoMensual();
 
