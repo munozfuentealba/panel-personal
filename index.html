@@ -56,60 +56,51 @@
   </defs>
 </svg>
 
-<!-- ─── Shell ────────────────────────────────────────────────────────── -->
+<!-- ─── Shell (V4: navegación arriba + columna central) ──────────────── -->
 <div class="shell">
 
-  <aside class="sidebar" id="sidebar">
-    <div class="brand">
-      <div class="brand__mark" aria-label="Logo Diego Muñoz">
-        <svg class="brand__wave" viewBox="0 0 24 24" aria-hidden="true">
-          <rect x="1.4" y="9.75" width="2" height="4.5" rx="1" fill="#fff"/>
-          <rect x="4.6" y="7.65" width="2" height="8.7" rx="1" fill="#fff"/>
-          <rect x="7.8" y="5.85" width="2" height="12.3" rx="1" fill="#fff"/>
-          <rect x="11" y="4.5" width="2" height="15" rx="1" fill="#fff"/>
-          <rect x="14.2" y="5.85" width="2" height="12.3" rx="1" fill="#fff"/>
-          <rect x="17.4" y="7.65" width="2" height="8.7" rx="1" fill="#fff"/>
-          <rect x="20.6" y="9.75" width="2" height="4.5" rx="1" fill="#fff"/>
-        </svg>
-      </div>
-      <div class="brand__text">
-        <strong>Panel Personal</strong>
-        <span>Diego Muñoz</span>
-      </div>
-      <button class="icon-btn sidebar__close" id="navClose" aria-label="Cerrar menú">
-        <svg class="icon" viewBox="0 0 24 24"><use href="#i-cerrar"/></svg>
-      </button>
-    </div>
-
-    <nav class="nav" id="nav" aria-label="Navegación principal"></nav>
-
-    <div class="sidebar__foot">
-      <button class="theme-toggle" id="themeToggle" aria-label="Cambiar tema">
-        <span class="theme-toggle__track">
-          <span class="theme-toggle__thumb">
-            <svg class="icon theme-toggle__sun" viewBox="0 0 24 24"><use href="#i-sol"/></svg>
-            <svg class="icon theme-toggle__moon" viewBox="0 0 24 24"><use href="#i-luna"/></svg>
-          </span>
+  <header class="topnav" id="topnav">
+    <div class="topnav__bar">
+      <a class="brand" href="#/resumen" aria-label="Inicio">
+        <span class="brand__mark" aria-hidden="true">
+          <svg class="brand__wave" viewBox="0 0 24 24">
+            <rect x="1.4" y="9.75" width="2" height="4.5" rx="1" fill="#fff"/>
+            <rect x="4.6" y="7.65" width="2" height="8.7" rx="1" fill="#fff"/>
+            <rect x="7.8" y="5.85" width="2" height="12.3" rx="1" fill="#fff"/>
+            <rect x="11" y="4.5" width="2" height="15" rx="1" fill="#fff"/>
+            <rect x="14.2" y="5.85" width="2" height="12.3" rx="1" fill="#fff"/>
+            <rect x="17.4" y="7.65" width="2" height="8.7" rx="1" fill="#fff"/>
+            <rect x="20.6" y="9.75" width="2" height="4.5" rx="1" fill="#fff"/>
+          </svg>
         </span>
-        <span class="theme-toggle__label">Modo oscuro</span>
-      </button>
-    </div>
-  </aside>
+        <span class="brand__text">
+          <strong>Panel Personal</strong>
+          <span>Diego Muñoz</span>
+        </span>
+      </a>
 
-  <div class="scrim" id="scrim" hidden></div>
+      <div class="topnav__right">
+        <div class="topnav__weather" id="topWeather" aria-live="polite"></div>
+        <button class="theme-toggle" id="themeToggle" aria-label="Cambiar tema">
+          <span class="theme-toggle__track">
+            <span class="theme-toggle__thumb">
+              <svg class="icon theme-toggle__sun" viewBox="0 0 24 24"><use href="#i-sol"/></svg>
+              <svg class="icon theme-toggle__moon" viewBox="0 0 24 24"><use href="#i-luna"/></svg>
+            </span>
+          </span>
+          <span class="theme-toggle__label">Modo oscuro</span>
+        </button>
+      </div>
+    </div>
+
+    <nav class="topnav__tabs" id="nav" aria-label="Navegación principal"></nav>
+  </header>
 
   <div class="main">
-    <header class="topbar">
-      <button class="icon-btn topbar__menu" id="navOpen" aria-label="Abrir menú">
-        <svg class="icon" viewBox="0 0 24 24"><use href="#i-menu"/></svg>
-      </button>
-      <div class="topbar__title">
-        <h1 id="viewTitle">Resumen</h1>
-        <p id="viewSubtitle">Cargando…</p>
-      </div>
-      <div class="topbar__weather" id="topWeather" aria-live="polite"></div>
-    </header>
-
+    <div class="colhead" id="colhead">
+      <h1 id="viewTitle">Resumen</h1>
+      <p id="viewSubtitle">Cargando…</p>
+    </div>
     <main class="view" id="view" tabindex="-1"></main>
   </div>
 </div>
