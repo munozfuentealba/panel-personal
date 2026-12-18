@@ -471,7 +471,8 @@ h1, h2, h3, h4 { font-weight: 600; line-height: 1.25; letter-spacing: -.015em; }
   display: flex;
   align-items: center;
   gap: var(--sp-3);
-  margin: var(--sp-5) var(--sp-8) 0;
+  max-width: var(--col);
+  margin: var(--sp-5) auto 0;
   padding: var(--sp-3) var(--sp-4);
   border-radius: var(--r-md);
   background: var(--accent-soft);
@@ -505,13 +506,15 @@ h1, h2, h3, h4 { font-weight: 600; line-height: 1.25; letter-spacing: -.015em; }
 @media (max-width: 900px) { .aviso-mes { margin: var(--sp-4) var(--sp-4) 0; } }
 
 /* ─── Vista + transición de sección ──────────────────────────────── */
+/* V4: columna central (no ocupa todo el ancho; se centra). */
 .view {
-  flex: 1;
-  padding: var(--sp-8);
-  max-width: 1400px;
+  max-width: var(--col);
   width: 100%;
+  margin: 0 auto;
+  padding: var(--sp-6) var(--sp-6) var(--sp-10);
   outline: none;
 }
+@media (max-width: 720px) { .view { padding: var(--sp-4) var(--sp-4) var(--sp-8); } }
 
 /* Salida: la vista se desvanece hacia arriba */
 .view.is-leaving {
@@ -641,30 +644,118 @@ h1, h2, h3, h4 { font-weight: 600; line-height: 1.25; letter-spacing: -.015em; }
   .portada__stat b { font-size: 21px; }
 }
 
-/* ─── Riel de íconos flotante (solo escritorio) ──────────────────── */
-@media (min-width: 901px) {
-  :root { --sidebar-w: 96px; }
-  .sidebar {
-    margin: var(--sp-4);
-    height: calc(100vh - var(--sp-8));
-    top: var(--sp-4);
-    border: 1px solid var(--glass-border);
-    border-radius: var(--r-xl);
-    box-shadow: var(--glass-shadow);
-    overflow: hidden;
-  }
-  .brand { justify-content: center; padding: var(--sp-5) 0 var(--sp-3); min-height: 0; }
+/* ══════════════════════════════════════════════════════════════════
+   V4 — Navegación arriba + columna central (feed)
+   Reemplaza el shell con barra lateral por un encabezado superior fijo
+   con pestañas horizontales y una sola columna de contenido centrada.
+   ══════════════════════════════════════════════════════════════════ */
+:root { --col: 1040px; }
+
+.shell { display: block; min-height: 100vh; position: relative; z-index: 1; }
+
+.topnav {
+  position: sticky; top: 0; z-index: 40;
+  background: var(--glass-bg-strong);
+  -webkit-backdrop-filter: var(--glass-blur);
+  backdrop-filter: var(--glass-blur);
+  border-bottom: 1px solid var(--glass-border);
+  transition: border-color var(--t-med) var(--ease-in-out),
+              background-color var(--t-med) var(--ease-in-out);
+}
+.topnav__bar {
+  max-width: var(--col);
+  margin: 0 auto;
+  display: flex; align-items: center; justify-content: space-between;
+  gap: var(--sp-4);
+  padding: var(--sp-3) var(--sp-6);
+}
+
+/* Marca (ahora enlace de inicio en el encabezado) */
+.brand {
+  display: flex; align-items: center; gap: var(--sp-3);
+  padding: 0; min-height: 0; text-decoration: none; color: inherit;
+  flex: none;
+}
+.brand__mark {
+  width: 38px; height: 38px; border-radius: var(--r-md);
+  display: grid; place-items: center;
+  background: linear-gradient(140deg, #6366f1, #a855f7 55%, #ec4899);
+  color: #fff; box-shadow: var(--shadow-sm); flex: none;
+}
+.brand__wave { width: 23px; height: 23px; display: block; }
+.brand__text { display: flex; flex-direction: column; line-height: 1.25; min-width: 0; }
+.brand__text strong { font-size: 14px; font-weight: 600; letter-spacing: -.01em; }
+.brand__text span { font-size: 12px; color: var(--text-3); }
+
+.topnav__right { display: flex; align-items: center; gap: var(--sp-3); flex: none; }
+.topnav__weather { display: flex; gap: var(--sp-2); }
+
+/* El toggle de tema es compacto (sin la etiqueta) en el encabezado */
+.topnav .theme-toggle { width: auto; padding: 4px; }
+.topnav .theme-toggle__label { display: none; }
+
+/* Pestañas horizontales desplazables */
+.topnav__tabs {
+  max-width: var(--col);
+  margin: 0 auto;
+  display: flex; gap: 6px;
+  overflow-x: auto;
+  padding: 0 var(--sp-6) var(--sp-3);
+  scrollbar-width: none;
+  scroll-padding: 0 var(--sp-6);
+}
+.topnav__tabs::-webkit-scrollbar { display: none; }
+.topnav__tabs .nav__item {
+  flex: none;
+  display: inline-flex; align-items: center; gap: 7px;
+  padding: 7px 13px;
+  border-radius: var(--r-full);
+  border: 1px solid transparent;
+  color: var(--text-2);
+  font-size: 13.5px; font-weight: 500; white-space: nowrap;
+  text-decoration: none;
+  transition: background-color var(--t-fast) var(--ease-out),
+              color var(--t-fast) var(--ease-out),
+              border-color var(--t-fast) var(--ease-out);
+}
+.topnav__tabs .nav__item .icon {
+  width: 17px; height: 17px; color: var(--text-3);
+  transition: color var(--t-fast) var(--ease-out);
+}
+.topnav__tabs .nav__item:hover { background: var(--surface-hover); color: var(--text); }
+.topnav__tabs .nav__item:hover .icon { color: var(--text-2); }
+.topnav__tabs .nav__item.is-active {
+  background: color-mix(in srgb, var(--sec, var(--accent)) 14%, transparent);
+  border-color: color-mix(in srgb, var(--sec, var(--accent)) 26%, transparent);
+  color: var(--sec, var(--accent));
+  font-weight: 600;
+}
+.topnav__tabs .nav__item.is-active .icon { color: var(--sec, var(--accent)); }
+
+/* Columna central */
+.main { display: block; }
+.colhead {
+  max-width: var(--col); margin: 0 auto;
+  padding: var(--sp-8) var(--sp-6) 0;
+}
+.colhead h1 { font-size: 27px; letter-spacing: -.025em;
+  transition: opacity var(--t-fast) var(--ease-out), transform var(--t-fast) var(--ease-out); }
+.colhead p { font-size: 14px; color: var(--text-3); margin-top: 3px;
+  transition: opacity var(--t-fast) var(--ease-out), transform var(--t-fast) var(--ease-out); }
+.colhead.is-swapping h1, .colhead.is-swapping p { opacity: 0; transform: translateY(-6px); }
+/* En Resumen la portada ya saluda: el encabezado queda como etiqueta discreta */
+.colhead:has(+ .view .portada) h1 { font-size: 15px; color: var(--text-3); font-weight: 600;
+  text-transform: uppercase; letter-spacing: .12em; }
+.colhead:has(+ .view .portada) p { display: none; }
+/* Si la sección ya trae su propio encabezado, no repetimos el título arriba */
+.colhead:has(+ .view .section-head) { display: none; }
+
+@media (max-width: 720px) {
+  .topnav__bar { padding: var(--sp-3) var(--sp-4); }
+  .topnav__tabs { padding: 0 var(--sp-4) var(--sp-3); }
+  .topnav__weather { display: none; }
   .brand__text { display: none; }
-  .nav { padding: var(--sp-3) var(--sp-3) var(--sp-4); align-items: stretch; overflow-y: auto; }
-  .nav__group { display: none; }
-  .nav__item { justify-content: center; padding: 12px 0; }
-  .nav__item > span { display: none; }
-  .nav__item .icon { width: 22px; height: 22px; }
-  .sidebar__foot { padding: var(--sp-3); display: flex; justify-content: center; }
-  .theme-toggle { width: auto; padding: var(--sp-2); }
-  .theme-toggle__label { display: none; }
-  /* El contenido ya no necesita tanto margen izquierdo: el riel flota aparte */
-  .topbar { padding-left: var(--sp-6); }
+  .colhead { padding: var(--sp-5) var(--sp-4) 0; }
 }
 
 .section-head {
@@ -1318,11 +1409,10 @@ textarea.input { resize: vertical; min-height: 76px; }
 .view:has(> .texa) { max-width: none; padding: 0; }
 
 /* Modo pantalla completa: los proyectos ocultan el chrome del dashboard */
-.shell.is-full .sidebar,
-.shell.is-full .scrim,
-.shell.is-full .topbar,
+.shell.is-full .topnav,
+.shell.is-full .colhead,
 .shell.is-full .aviso-mes { display: none !important; }
-.shell.is-full .view { padding: 0; max-width: none; }
+.shell.is-full .view { padding: 0; max-width: none; margin: 0; }
 .shell.is-full .texa { min-height: 100vh; }
 
 .texa {
@@ -2142,7 +2232,7 @@ button.texa__statcard:hover { transform: translateY(-3px); border-color: var(--t
 
 /* ─── Impresión ──────────────────────────────────────────────────── */
 @media print {
-  .sidebar, .topbar, .toast { display: none; }
+  .topnav, .colhead, .toast { display: none; }
   .view { padding: 0; }
   .card { break-inside: avoid; border-color: #ddd; }
 }
