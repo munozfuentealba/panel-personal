@@ -7,10 +7,11 @@
   --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
   --font-serif: 'Instrument Serif', Georgia, serif;
 
-  --r-sm: 9px;
-  --r-md: 14px;
-  --r-lg: 20px;
-  --r-xl: 28px;
+  /* Suizo cálido: esquinas suaves pero contenidas */
+  --r-sm: 8px;
+  --r-md: 12px;
+  --r-lg: 16px;
+  --r-xl: 22px;
   --r-full: 999px;
 
   --sp-1: 4px;  --sp-2: 8px;  --sp-3: 12px; --sp-4: 16px;
@@ -27,94 +28,90 @@
   --t-med: 280ms;
   --t-slow: 480ms;
 
-  /* Acentos por sección */
-  --c-finanzas: #10b981;
-  --c-marca: #f59e0b;
-  --c-empresa: #3b82f6;
-  --c-instagram: #ec4899;
-  --c-musica: #8b5cf6;
-  --c-iglesia: #14b8a6;
-  --c-familia: #f43f5e;
-  --c-trabajo: #64748b;
+  /* Acentos por sección — paleta terrosa y apagada (coherente con el papel) */
+  --c-finanzas: #7a8450;
+  --c-marca: #c2922f;
+  --c-empresa: #5c7c8a;
+  --c-instagram: #c06a6a;
+  --c-musica: #8a6a86;
+  --c-iglesia: #5e8a7d;
+  --c-familia: #c56a52;
+  --c-trabajo: #8c8371;
   --c-texa: #3452d9;
-  --c-inventario: #0d9488;
-  --c-proyectos: #f97316;
+  --c-inventario: #5e8a7d;
+  --c-proyectos: #c17a45;
 
-  /* Vidrio esmerilado (glassmorphism) — el desenfoque es común a ambos temas */
-  --glass-blur: saturate(175%) blur(22px);
+  /* El panel ahora es plano: sin desenfoque de vidrio */
+  --glass-blur: none;
 }
 
-/* Tema oscuro (por defecto) */
-[data-theme='dark'] {
-  --bg: #0d0f14;
-  --bg-deep: #090b0f;
-  --surface: #14171f;
-  --surface-2: #1a1e28;
-  --surface-hover: #212632;
-  --border: rgba(255, 255, 255, .075);
-  --border-strong: rgba(255, 255, 255, .14);
-  --text: #e9ebf2;
-  --text-2: #a6acbd;
-  --text-3: #6f7789;
-  --accent: #818cf8;
-  --accent-soft: rgba(129, 140, 248, .14);
-  --accent-text: #a5b0ff;
-  --shadow-sm: 0 1px 2px rgba(0,0,0,.4);
-  --shadow-md: 0 10px 30px rgba(0,0,0,.42), 0 2px 8px rgba(0,0,0,.3);
-  --shadow-lg: 0 30px 70px rgba(0,0,0,.58), 0 8px 20px rgba(0,0,0,.4);
-  /* Elevación suave en reposo de las tarjetas (+ un hilo de luz arriba) */
-  --shadow-card: 0 1px 2px rgba(0,0,0,.35), 0 6px 20px rgba(0,0,0,.26), inset 0 1px 0 rgba(255,255,255,.035);
-  /* Superficies de vidrio */
-  --glass-bg: rgba(21, 25, 35, .5);
-  --glass-bg-strong: rgba(24, 28, 39, .7);
-  --glass-border: rgba(255, 255, 255, .12);
-  --glass-border-strong: rgba(255, 255, 255, .2);
-  --glass-hi: inset 0 1px 0 rgba(255, 255, 255, .08);
-  --glass-shadow: 0 1px 2px rgba(0,0,0,.3), 0 14px 40px rgba(0,0,0,.4), inset 0 1px 0 rgba(255,255,255,.08);
-  --glass-shadow-hover: 0 2px 4px rgba(0,0,0,.34), 0 24px 60px rgba(0,0,0,.52), inset 0 1px 0 rgba(255,255,255,.12);
-  /* Aurora de fondo: manchas de color detrás del vidrio */
-  --glow: radial-gradient(1200px 900px at 82% -8%, rgba(129,140,248,.42), transparent 60%),
-          radial-gradient(1050px 820px at -4% 10%, rgba(236,72,153,.28), transparent 58%),
-          radial-gradient(1100px 880px at 46% 120%, rgba(20,184,166,.26), transparent 60%),
-          radial-gradient(1000px 820px at 112% 56%, rgba(139,92,246,.34), transparent 60%);
-  color-scheme: dark;
-}
-
-/* Tema claro */
+/* Tema claro cálido (por defecto) — papel, salvia y terracota */
 [data-theme='light'] {
-  --bg: #f4f5f8;
-  --bg-deep: #eceef3;
-  --surface: #ffffff;
-  --surface-2: #fafbfd;
-  --surface-hover: #f2f4f8;
-  --border: rgba(13, 18, 38, .085);
-  --border-strong: rgba(13, 18, 38, .17);
-  --text: #12151d;
-  --text-2: #545a68;
-  --text-3: #868d9d;
-  --accent: #5b5ff0;
-  --accent-soft: rgba(91, 95, 240, .09);
-  --accent-text: #4f52dd;
-  --shadow-sm: 0 1px 2px rgba(16,24,40,.05);
-  --shadow-md: 0 12px 32px rgba(16,24,40,.10), 0 3px 8px rgba(16,24,40,.05);
-  --shadow-lg: 0 32px 70px rgba(16,24,40,.15), 0 10px 24px rgba(16,24,40,.08);
-  /* Elevación suave en reposo de las tarjetas */
-  --shadow-card: 0 1px 2px rgba(16,24,40,.04), 0 8px 24px rgba(16,24,40,.07);
-  /* Superficies de vidrio */
-  --glass-bg: rgba(255, 255, 255, .48);
-  --glass-bg-strong: rgba(255, 255, 255, .66);
-  --glass-border: rgba(255, 255, 255, .75);
-  --glass-border-strong: rgba(255, 255, 255, .95);
-  --glass-hi: inset 0 1px 0 rgba(255, 255, 255, .9);
-  --glass-shadow: 0 1px 2px rgba(16,24,40,.05), 0 16px 40px rgba(16,24,40,.13), inset 0 1px 0 rgba(255,255,255,.9);
-  --glass-shadow-hover: 0 2px 4px rgba(16,24,40,.06), 0 26px 58px rgba(16,24,40,.18), inset 0 1px 0 rgba(255,255,255,1);
-  /* Aurora de fondo: manchas de color detrás del vidrio (más intensa para que
-     el vidrio se note sobre el fondo claro) */
-  --glow: radial-gradient(1200px 900px at 82% -8%, rgba(99,102,241,.4), transparent 60%),
-          radial-gradient(1050px 820px at -4% 10%, rgba(236,72,153,.3), transparent 58%),
-          radial-gradient(1100px 880px at 46% 120%, rgba(16,185,129,.26), transparent 60%),
-          radial-gradient(1000px 820px at 112% 56%, rgba(139,92,246,.32), transparent 60%);
+  --bg: #f1ece0;
+  --bg-deep: #e8e2d3;
+  --surface: #faf6ec;
+  --surface-2: #f4efe1;
+  --surface-hover: #ece6d6;
+  --panel: #e7ebdc;            /* salvia suave (paneles destacados) */
+  --border: rgba(58, 54, 44, .13);
+  --border-strong: rgba(58, 54, 44, .26);
+  --rule: #3a362c;             /* línea gruesa suiza (tinta) */
+  --text: #3a362c;
+  --text-2: #6b6453;
+  --text-3: #9a9079;
+  --accent: #c2673f;
+  --accent-soft: rgba(194, 103, 63, .12);
+  --accent-text: #ad572f;
+  --ok: #6f8f3f;               /* subidas (oliva) */
+  --bad: #c25a4a;              /* bajadas (arcilla) */
+  --shadow-sm: 0 1px 2px rgba(58,54,44,.05);
+  --shadow-md: 0 8px 22px rgba(58,54,44,.08), 0 2px 6px rgba(58,54,44,.04);
+  --shadow-lg: 0 24px 56px rgba(58,54,44,.12), 0 8px 18px rgba(58,54,44,.07);
+  --shadow-card: 0 1px 2px rgba(58,54,44,.04);
+  /* Superficies planas (los nombres «glass» se conservan, pero sin desenfoque) */
+  --glass-bg: var(--surface);
+  --glass-bg-strong: #faf6ecf5;
+  --glass-border: var(--border);
+  --glass-border-strong: var(--border-strong);
+  --glass-hi: none;
+  --glass-shadow: var(--shadow-card);
+  --glass-shadow-hover: 0 2px 10px rgba(58,54,44,.09);
+  --glow: none;
   color-scheme: light;
+}
+
+/* Tema oscuro cálido — espresso, salvia profunda y terracota */
+[data-theme='dark'] {
+  --bg: #1c1a15;
+  --bg-deep: #141210;
+  --surface: #26231b;
+  --surface-2: #2d2a21;
+  --surface-hover: #35312a;
+  --panel: #2c3326;
+  --border: rgba(240, 236, 224, .10);
+  --border-strong: rgba(240, 236, 224, .22);
+  --rule: #f1ece0;
+  --text: #f1ece0;
+  --text-2: #c3bba8;
+  --text-3: #8f8775;
+  --accent: #e08a5f;
+  --accent-soft: rgba(224, 138, 95, .16);
+  --accent-text: #e9a079;
+  --ok: #9bb35e;
+  --bad: #e07a63;
+  --shadow-sm: 0 1px 2px rgba(0,0,0,.4);
+  --shadow-md: 0 10px 28px rgba(0,0,0,.4), 0 2px 8px rgba(0,0,0,.3);
+  --shadow-lg: 0 28px 64px rgba(0,0,0,.55), 0 8px 20px rgba(0,0,0,.4);
+  --shadow-card: 0 1px 2px rgba(0,0,0,.3);
+  --glass-bg: var(--surface);
+  --glass-bg-strong: #26231bf5;
+  --glass-border: var(--border);
+  --glass-border-strong: var(--border-strong);
+  --glass-hi: none;
+  --glass-shadow: var(--shadow-card);
+  --glass-shadow-hover: 0 2px 12px rgba(0,0,0,.4);
+  --glow: none;
+  color-scheme: dark;
 }
 
 /* ─── Reset ──────────────────────────────────────────────────────── */
@@ -586,61 +583,66 @@ h1, h2, h3, h4 { font-weight: 600; line-height: 1.25; letter-spacing: -.015em; }
 /* Portada: saludo grande tipo editorial, con su propia luz de color */
 .portada {
   overflow: hidden;
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: var(--sp-6);
-  padding: var(--sp-8);
-  min-height: 190px;
+  display: grid;
+  grid-template-columns: 1.5fr .95fr;
+  align-items: stretch;
+  gap: 0;
+  padding: 0;
+  min-height: 0;
 }
-.portada::after {
-  content: '';
-  position: absolute;
-  inset: 0;
-  background: radial-gradient(620px 320px at 92% -30%, color-mix(in srgb, var(--accent) 34%, transparent), transparent 70%),
-              radial-gradient(520px 340px at 6% 130%, rgba(236,72,153,.2), transparent 72%);
-  pointer-events: none;
-  z-index: 0;
-}
+.portada::after { content: none; }
 .portada > * { position: relative; z-index: 1; }
-.portada__intro { min-width: 0; }
+.portada__intro {
+  min-width: 0;
+  padding: var(--sp-8);
+  display: flex; flex-direction: column; justify-content: center;
+}
 .portada__fecha {
-  font-size: 12.5px;
+  font-size: 12px;
   font-weight: 600;
   text-transform: uppercase;
-  letter-spacing: .15em;
-  color: var(--accent-text);
+  letter-spacing: .18em;
+  color: var(--accent);
 }
 .portada__saludo {
-  font-family: var(--font-serif);
-  font-weight: 400;
-  font-size: clamp(32px, 4.6vw, 54px);
-  line-height: 1.04;
-  letter-spacing: 0;
-  margin: 8px 0 12px;
+  font-family: var(--font-sans);
+  font-weight: 500;
+  font-size: clamp(30px, 4vw, 44px);
+  line-height: 1.02;
+  letter-spacing: -.03em;
+  margin: 12px 0;
 }
-.portada__resumen { color: var(--text-2); font-size: 15.5px; line-height: 1.5; max-width: 48ch; }
+.portada__resumen { color: var(--text-2); font-size: 15px; line-height: 1.55; max-width: 44ch; }
 .portada__resumen b { color: var(--text); font-weight: 600; }
-.portada__stats { display: flex; flex-direction: column; gap: var(--sp-4); }
-.portada__stat { display: flex; align-items: center; gap: var(--sp-3); }
+.portada__stats {
+  display: flex; flex-direction: column; justify-content: center; gap: 0;
+  background: var(--panel);
+  border-left: 1px solid var(--border);
+  padding: var(--sp-4) var(--sp-6);
+}
+.portada__stat {
+  display: flex; align-items: center; gap: var(--sp-3);
+  padding: var(--sp-3) 0;
+}
+.portada__stat + .portada__stat { border-top: 1px solid var(--border); }
 .portada__stat-ic {
-  width: 42px; height: 42px; flex: none;
-  border-radius: var(--r-md);
+  width: 34px; height: 34px; flex: none;
+  border-radius: var(--r-sm);
   display: grid; place-items: center;
-  background: color-mix(in srgb, var(--sec) 16%, transparent);
+  background: color-mix(in srgb, var(--sec) 20%, transparent);
   color: var(--sec);
 }
-.portada__stat-ic .icon { width: 21px; height: 21px; }
+.portada__stat-ic .icon { width: 18px; height: 18px; }
 .portada__stat-tx { display: flex; flex-direction: column; gap: 1px; min-width: 0; }
 .portada__stat b {
-  font-size: 23px; font-weight: 700; letter-spacing: -.03em;
-  font-variant-numeric: tabular-nums; line-height: 1.08;
+  font-size: 24px; font-weight: 600; letter-spacing: -.03em;
+  font-variant-numeric: tabular-nums; line-height: 1.05;
 }
-.portada__stat span { font-size: 12.5px; color: var(--text-3); }
+.portada__stat span { font-size: 12px; color: var(--text-3); }
 @media (max-width: 620px) {
-  .portada { padding: var(--sp-6); min-height: 0; }
-  .portada__stats { gap: var(--sp-3); }
+  .portada { grid-template-columns: 1fr; }
+  .portada__intro { padding: var(--sp-6); }
+  .portada__stats { border-left: none; border-top: 1px solid var(--border); padding: var(--sp-4) var(--sp-6); }
   .portada__stat b { font-size: 21px; }
 }
 
@@ -656,9 +658,9 @@ h1, h2, h3, h4 { font-weight: 600; line-height: 1.25; letter-spacing: -.015em; }
 .topnav {
   position: sticky; top: 0; z-index: 40;
   background: var(--glass-bg-strong);
-  -webkit-backdrop-filter: var(--glass-blur);
-  backdrop-filter: var(--glass-blur);
-  border-bottom: 1px solid var(--glass-border);
+  -webkit-backdrop-filter: saturate(140%) blur(10px);
+  backdrop-filter: saturate(140%) blur(10px);
+  border-bottom: 2px solid var(--rule);
   transition: border-color var(--t-med) var(--ease-in-out),
               background-color var(--t-med) var(--ease-in-out);
 }
@@ -677,10 +679,10 @@ h1, h2, h3, h4 { font-weight: 600; line-height: 1.25; letter-spacing: -.015em; }
   flex: none;
 }
 .brand__mark {
-  width: 38px; height: 38px; border-radius: var(--r-md);
+  width: 36px; height: 36px; border-radius: var(--r-sm);
   display: grid; place-items: center;
-  background: linear-gradient(140deg, #6366f1, #a855f7 55%, #ec4899);
-  color: #fff; box-shadow: var(--shadow-sm); flex: none;
+  background: var(--accent);
+  color: #fff; flex: none;
 }
 .brand__wave { width: 23px; height: 23px; display: block; }
 .brand__text { display: flex; flex-direction: column; line-height: 1.25; min-width: 0; }
@@ -708,29 +710,26 @@ h1, h2, h3, h4 { font-weight: 600; line-height: 1.25; letter-spacing: -.015em; }
 .topnav__tabs .nav__item {
   flex: none;
   display: inline-flex; align-items: center; gap: 7px;
-  padding: 7px 13px;
-  border-radius: var(--r-full);
-  border: 1px solid transparent;
+  padding: 8px 10px;
+  border-bottom: 2px solid transparent;
   color: var(--text-2);
-  font-size: 13.5px; font-weight: 500; white-space: nowrap;
+  font-size: 13px; font-weight: 500; letter-spacing: .005em; white-space: nowrap;
   text-decoration: none;
-  transition: background-color var(--t-fast) var(--ease-out),
-              color var(--t-fast) var(--ease-out),
+  transition: color var(--t-fast) var(--ease-out),
               border-color var(--t-fast) var(--ease-out);
 }
 .topnav__tabs .nav__item .icon {
-  width: 17px; height: 17px; color: var(--text-3);
+  width: 16px; height: 16px; color: var(--text-3);
   transition: color var(--t-fast) var(--ease-out);
 }
-.topnav__tabs .nav__item:hover { background: var(--surface-hover); color: var(--text); }
+.topnav__tabs .nav__item:hover { color: var(--text); }
 .topnav__tabs .nav__item:hover .icon { color: var(--text-2); }
 .topnav__tabs .nav__item.is-active {
-  background: color-mix(in srgb, var(--sec, var(--accent)) 14%, transparent);
-  border-color: color-mix(in srgb, var(--sec, var(--accent)) 26%, transparent);
-  color: var(--sec, var(--accent));
+  color: var(--accent);
+  border-bottom-color: var(--accent);
   font-weight: 600;
 }
-.topnav__tabs .nav__item.is-active .icon { color: var(--sec, var(--accent)); }
+.topnav__tabs .nav__item.is-active .icon { color: var(--accent); }
 
 /* Columna central */
 .main { display: block; }
@@ -744,8 +743,8 @@ h1, h2, h3, h4 { font-weight: 600; line-height: 1.25; letter-spacing: -.015em; }
   transition: opacity var(--t-fast) var(--ease-out), transform var(--t-fast) var(--ease-out); }
 .colhead.is-swapping h1, .colhead.is-swapping p { opacity: 0; transform: translateY(-6px); }
 /* En Resumen la portada ya saluda: el encabezado queda como etiqueta discreta */
-.colhead:has(+ .view .portada) h1 { font-size: 15px; color: var(--text-3); font-weight: 600;
-  text-transform: uppercase; letter-spacing: .12em; }
+.colhead:has(+ .view .portada) h1 { font-size: 12.5px; color: var(--accent); font-weight: 600;
+  text-transform: uppercase; letter-spacing: .16em; }
 .colhead:has(+ .view .portada) p { display: none; }
 /* Si la sección ya trae su propio encabezado, no repetimos el título arriba */
 .colhead:has(+ .view .section-head) { display: none; }
@@ -792,9 +791,8 @@ h1, h2, h3, h4 { font-weight: 600; line-height: 1.25; letter-spacing: -.015em; }
               transform var(--t-med) var(--ease-out);
 }
 .card:hover {
-  border-color: var(--glass-border-strong);
+  border-color: var(--border-strong);
   box-shadow: var(--glass-shadow-hover);
-  transform: translateY(-2px);
 }
 
 .card__head {
@@ -815,9 +813,9 @@ h1, h2, h3, h4 { font-weight: 600; line-height: 1.25; letter-spacing: -.015em; }
 
 /* ─── Métrica ────────────────────────────────────────────────────── */
 .metric__value {
-  font-size: 33px;
-  font-weight: 700;
-  letter-spacing: -.04em;
+  font-size: 32px;
+  font-weight: 600;
+  letter-spacing: -.035em;
   line-height: 1.08;
   font-variant-numeric: tabular-nums;
 }
@@ -833,8 +831,8 @@ h1, h2, h3, h4 { font-weight: 600; line-height: 1.25; letter-spacing: -.015em; }
   border-radius: var(--r-full);
 }
 .delta .icon { width: 12px; height: 12px; stroke-width: 2.4; }
-.delta--up { color: #10b981; background: rgba(16,185,129,.12); }
-.delta--down { color: #f43f5e; background: rgba(244,63,94,.12); }
+.delta--up { color: var(--ok); background: color-mix(in srgb, var(--ok) 15%, transparent); }
+.delta--down { color: var(--bad); background: color-mix(in srgb, var(--bad) 15%, transparent); }
 .delta--flat { color: var(--text-3); background: var(--surface-hover); }
 
 /* ─── Barra de progreso ──────────────────────────────────────────── */
@@ -856,7 +854,7 @@ h1, h2, h3, h4 { font-weight: 600; line-height: 1.25; letter-spacing: -.015em; }
   transition: width 400ms var(--ease-out);
 }
 @keyframes bar-grow { from { transform: scaleX(0); } }
-.bar__fill--over { background: #f43f5e; }
+.bar__fill--over { background: var(--bad); }
 
 .bar-row { display: flex; flex-direction: column; gap: 7px; }
 
