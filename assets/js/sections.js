@@ -174,27 +174,25 @@ export function resumen(ctx) {
     ]),
   ]);
 
-  /* Insignia de ícono en degradado para las tarjetas destacadas (estilo Texa). */
-  const badge = (iconId, color) =>
-    el('span', { class: 'card-badge', style: { '--sec': color } }, [icon(iconId)]);
-
   /* ── Mosaico bento: cada tarjeta recibe su tamaño con una clase (b2 = doble ancho). ── */
   const span = (node, cls) => { if (node) node.classList.add(...cls.split(' ')); return node; };
 
-  const mBalance = card('Balance del mes', [
-    metrica(clp(t.balance), `${clp(t.ingresos)} en ingresos`,
+  /* Tira de cifras del hero (estilo VOLTA): 4 números grandes con divisores finos. */
+  const credCelda = (valor, etiqueta, deltaNode) =>
+    el('div', {}, [
+      el('span', { class: 'v' }, valor),
+      el('span', { class: 'k' }, etiqueta),
+      deltaNode ? el('div', { class: 'd' }, [deltaNode]) : null,
+    ]);
+  portada.append(el('div', { class: 'cred' }, [
+    credCelda(clp(t.balance), 'Balance del mes',
       delta(variacion(t.ingresos - t.gastos, prev ? prev.ingresos - prev.gastos : 0))),
-  ], badge('i-finanzas', 'var(--c-finanzas)'));
-  const mSeguidores = card('Seguidores en Instagram', [
-    metrica(compact(ig.seguidores), `@${ig.usuario}`, delta(variacion(ig.seguidores, igPrev))),
-  ], badge('i-instagram', 'var(--c-instagram)'));
-  const mFacturacion = card('Facturación empresa', [
-    metrica(clp(datos.empresa.kpis.facturacionMes), 'Mes en curso',
+    credCelda(compact(ig.seguidores), `Seguidores · @${ig.usuario}`,
+      delta(variacion(ig.seguidores, igPrev))),
+    credCelda(clp(datos.empresa.kpis.facturacionMes), 'Facturación empresa',
       delta(variacion(datos.empresa.kpis.facturacionMes, datos.empresa.kpis.facturacionPrev))),
-  ], badge('i-empresa', 'var(--c-empresa)'));
-  const mTareas = card('Tareas pendientes', [
-    metrica(tareasPend.length, `${altaPrio} de prioridad alta`),
-  ], badge('i-trabajo', 'var(--c-trabajo)'));
+    credCelda(tareasPend.length, altaPrio ? `Tareas · ${altaPrio} urgentes` : 'Tareas pendientes', null),
+  ]));
 
   const [climaA, climaB] = climaCards(ctx);
 
@@ -224,7 +222,6 @@ export function resumen(ctx) {
 
   const bento = el('div', { class: 'bento' }, [
     portada,
-    mBalance, mSeguidores, mFacturacion, mTareas,
     span(climaA, 'b2'), span(climaB, 'b2'),
     span(cProximos, 'b2'), span(cAhorro, 'b2'),
   ]);

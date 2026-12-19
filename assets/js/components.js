@@ -210,9 +210,14 @@ export function aviso(contenido) {
 }
 
 export function encabezado(iconoId, titulo, descripcion) {
+  // Estilo VOLTA: etiqueta mono con número coral + regla (el número lo pone el
+  // contador CSS en .idx::before), luego título y lede en fila horizontal.
   return el('div', { class: 'section-head' }, [
-    el('div', { class: 'section-head__icon' }, [icon(iconoId)]),
-    el('div', {}, [el('h2', {}, titulo), descripcion ? el('p', {}, descripcion) : null]),
+    el('p', { class: 'lab' }, [el('span', { class: 'idx' })]),
+    el('div', { class: 'h-row' }, [
+      el('h2', {}, titulo),
+      descripcion ? el('p', { class: 'lede' }, descripcion) : null,
+    ]),
   ]);
 }
 
