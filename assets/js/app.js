@@ -62,14 +62,14 @@ let actual = null;
 function temaInicial() {
   const guardado = localStorage.getItem('panel.tema');
   if (guardado) return guardado;
-  return 'light';
+  return 'dark';
 }
 
 function aplicarTema(t) {
   document.documentElement.dataset.theme = t;
   localStorage.setItem('panel.tema', t);
   document.querySelector('meta[name="theme-color"]')
-    ?.setAttribute('content', t === 'dark' ? '#1c1a15' : '#f1ece0');
+    ?.setAttribute('content', t === 'dark' ? '#101314' : '#f1f0ea');
   const label = document.querySelector('.theme-toggle__label');
   if (label) label.textContent = t === 'dark' ? 'Modo oscuro' : 'Modo claro';
 }

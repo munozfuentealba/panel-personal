@@ -148,10 +148,24 @@ export function resumen(ctx) {
     resumenKids.push(` y ${wmoTexto(climaHoy.ahora.code).toLowerCase()}.`);
   }
 
+  /* Ticker mono (estilo VOLTA): datos del día en bucle. Se duplica el texto
+     para que el desplazamiento del -50% quede continuo. */
+  const tickerItems = [
+    'PANEL PERSONAL', 'DIEGO MUÑOZ', fechaLarga.toUpperCase(),
+    ...(ctx.clima?.datos || []).map((c) => `${c.ciudad.toUpperCase()} ${c.ahora.temp}°`),
+    `@${ig.usuario.toUpperCase()} ${compact(ig.seguidores)}`,
+    tareasPend.length ? `${tareasPend.length} TAREAS PENDIENTES` : 'SIN TAREAS PENDIENTES',
+  ];
+  const tickerTexto = tickerItems.join('\u00a0\u00a0·\u00a0\u00a0') + '\u00a0\u00a0·\u00a0\u00a0';
+
   const portada = el('section', { class: 'card portada b4' }, [
+    el('div', { class: 'portada__topline' }, [
+      el('span', {}, [el('span', { class: 'k' }, 'RESUMEN'), ' — TU DÍA EN CIFRAS']),
+      el('span', {}, `OSORNO, CL · ${new Date().getFullYear()}`),
+    ]),
+    el('div', { class: 'portada__ticker' }, [el('span', {}, tickerTexto + tickerTexto)]),
     el('div', { class: 'portada__intro' }, [
-      el('div', { class: 'portada__fecha' }, fechaLarga),
-      el('h2', { class: 'portada__saludo' }, [`${saludo}, `, el('span', { class: 'grad' }, 'Diego')]),
+      el('h2', { class: 'portada__saludo' }, [`${saludo}, `, el('span', { class: 'grad' }, 'Diego.')]),
       el('p', { class: 'portada__resumen' }, resumenKids),
       el('div', { class: 'portada__cta' }, [
         el('a', { class: 'cta-btn cta-btn--grad', href: '#/finanzas' }, 'Ver finanzas'),
