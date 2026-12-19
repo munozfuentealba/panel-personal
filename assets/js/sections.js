@@ -148,23 +148,21 @@ export function resumen(ctx) {
     resumenKids.push(` y ${wmoTexto(climaHoy.ahora.code).toLowerCase()}.`);
   }
 
-  const stat = (iconId, color, v, l) => el('div', { class: 'portada__stat', style: { '--sec': color } }, [
-    el('span', { class: 'portada__stat-ic' }, [icon(iconId)]),
-    el('div', { class: 'portada__stat-tx' }, [el('b', {}, v), el('span', {}, l)]),
-  ]);
-
   const portada = el('section', { class: 'card portada b4' }, [
     el('div', { class: 'portada__intro' }, [
       el('div', { class: 'portada__fecha' }, fechaLarga),
-      el('h2', { class: 'portada__saludo' }, `${saludo}, Diego`),
+      el('h2', { class: 'portada__saludo' }, [`${saludo}, `, el('span', { class: 'grad' }, 'Diego')]),
       el('p', { class: 'portada__resumen' }, resumenKids),
-    ]),
-    el('div', { class: 'portada__stats' }, [
-      stat('i-finanzas', 'var(--c-finanzas)', clp(t.balance), 'Balance del mes'),
-      stat('i-trabajo', 'var(--c-trabajo)', String(tareasPend.length), 'Pendientes'),
-      stat('i-instagram', 'var(--c-instagram)', compact(ig.seguidores), 'Seguidores'),
+      el('div', { class: 'portada__cta' }, [
+        el('a', { class: 'cta-btn cta-btn--grad', href: '#/finanzas' }, 'Ver finanzas'),
+        el('a', { class: 'cta-btn cta-btn--ghost', href: '#/instagram' }, 'Instagram'),
+      ]),
     ]),
   ]);
+
+  /* Insignia de ícono en degradado para las tarjetas destacadas (estilo Texa). */
+  const badge = (iconId, color) =>
+    el('span', { class: 'card-badge', style: { '--sec': color } }, [icon(iconId)]);
 
   /* ── Mosaico bento: cada tarjeta recibe su tamaño con una clase (b2 = doble ancho). ── */
   const span = (node, cls) => { if (node) node.classList.add(...cls.split(' ')); return node; };
@@ -172,17 +170,17 @@ export function resumen(ctx) {
   const mBalance = card('Balance del mes', [
     metrica(clp(t.balance), `${clp(t.ingresos)} en ingresos`,
       delta(variacion(t.ingresos - t.gastos, prev ? prev.ingresos - prev.gastos : 0))),
-  ]);
+  ], badge('i-finanzas', 'var(--c-finanzas)'));
   const mSeguidores = card('Seguidores en Instagram', [
     metrica(compact(ig.seguidores), `@${ig.usuario}`, delta(variacion(ig.seguidores, igPrev))),
-  ]);
+  ], badge('i-instagram', 'var(--c-instagram)'));
   const mFacturacion = card('Facturación empresa', [
     metrica(clp(datos.empresa.kpis.facturacionMes), 'Mes en curso',
       delta(variacion(datos.empresa.kpis.facturacionMes, datos.empresa.kpis.facturacionPrev))),
-  ]);
+  ], badge('i-empresa', 'var(--c-empresa)'));
   const mTareas = card('Tareas pendientes', [
     metrica(tareasPend.length, `${altaPrio} de prioridad alta`),
-  ]);
+  ], badge('i-trabajo', 'var(--c-trabajo)'));
 
   const [climaA, climaB] = climaCards(ctx);
 

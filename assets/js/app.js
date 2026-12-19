@@ -163,12 +163,29 @@ function pintar(sec, { animar = true } = {}) {
   dom.view.replaceChildren(...nodos.filter(Boolean));
   dom.view.style.setProperty('--sec', sec.color);
   escalonar(dom.view);
+  revelar(dom.view);
+}
 
-  if (animar) {
-    dom.view.classList.remove('is-entering');
-    void dom.view.offsetWidth; // reinicia la animación
-    dom.view.classList.add('is-entering');
+/* Apariciones al hacer scroll: cada bloque entra cuando asoma en pantalla.
+   Los contenedores de rejilla (bento/grid) revelan sus hijos, no el bloque. */
+let revelarIO = null;
+function revelar(root) {
+  if (revelarIO) revelarIO.disconnect();
+  if (!('IntersectionObserver' in window)) return;
+  revelarIO = new IntersectionObserver((entradas) => {
+    for (const e of entradas) {
+      if (e.isIntersecting) { e.target.classList.add('is-in'); revelarIO.unobserve(e.target); }
+    }
+  }, { threshold: 0.05, rootMargin: '0px 0px -30px 0px' });
+
+  const esRejilla = (n) => n.classList.contains('bento') || n.classList.contains('grid')
+    || n.classList.contains('grid--2') || n.classList.contains('grid--wide');
+  const objetivos = [];
+  for (const hijo of root.children) {
+    if (esRejilla(hijo)) objetivos.push(...hijo.children);
+    else objetivos.push(hijo);
   }
+  for (const t of objetivos) { t.classList.add('reveal'); revelarIO.observe(t); }
 }
 
 async function navegar() {
