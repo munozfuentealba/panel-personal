@@ -87,8 +87,15 @@ function initTema() {
 
 /* ─── Navegación ──────────────────────────────────────────────────── */
 
+// Nombres cortos para las pestañas (todas caben a lo largo de la barra).
+const NAV_CORTO = {
+  resumen: 'Resumen', clima: 'Clima', trabajo: 'To Do', finanzas: 'Finanzas',
+  instagram: 'Instagram', musica: 'Música', empresa: 'Empresa',
+  inventario: 'Inventario', texa: 'Texa', ajustes: 'Ajustes',
+};
+
 function construirNav() {
-  // V4: pestañas horizontales (sin grupos ni indicador deslizante).
+  // Pestañas horizontales: todas las categorías a lo largo (envuelven si no caben).
   for (const s of SECCIONES) {
     dom.nav.append(el('a', {
       class: 'nav__item',
@@ -96,16 +103,13 @@ function construirNav() {
       title: s.nombre,
       dataset: { sec: s.id },
       style: { '--sec': s.color },
-    }, [icon(s.icono), el('span', {}, s.nombre)]));
+    }, [icon(s.icono), el('span', {}, NAV_CORTO[s.id] || s.nombre)]));
   }
 }
 
 function marcarActivo(id) {
   const items = dom.nav.querySelectorAll('.nav__item');
   items.forEach((n) => n.classList.toggle('is-active', n.dataset.sec === id));
-  // La pestaña activa se centra en la barra desplazable.
-  const activo = dom.nav.querySelector('.nav__item.is-active');
-  if (activo) activo.scrollIntoView({ inline: 'center', block: 'nearest', behavior: 'smooth' });
 }
 
 /* ─── Clima en la barra superior ──────────────────────────────────── */
