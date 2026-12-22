@@ -4,6 +4,7 @@ import { el, icon, escalonar } from './utils.js';
 import { obtenerClima, wmoIcono } from './weather.js';
 import { iniciarRespaldo } from './backup.js';
 import { inicializar, datos } from './store.js';
+import { estaAutenticado, montarLogin } from './auth.js';
 import { texa } from './texa.js';
 import * as S from './sections.js';
 
@@ -267,6 +268,13 @@ function avisoMensual() {
 
 async function init() {
   initTema();
+
+  // Puerta de acceso: sin correo + clave válidos no se pinta nada. La clave se
+  // verifica contra el servicio (Cloudflare); los datos reales solo se traen
+  // después de entrar.
+  if (!estaAutenticado()) {
+    await montarLogin();
+  }
 
   // Trae los datos publicados en el repositorio antes de pintar nada: al
   // borrar el historial o cambiar de equipo, vuelven solos.
