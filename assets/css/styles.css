@@ -2344,3 +2344,68 @@ button.texa__statcard:hover { transform: translateY(-3px); border-color: var(--t
   .view { padding: 0; }
   .card { break-inside: avoid; border-color: #ddd; }
 }
+
+/* ─── Pantalla de acceso (correo + clave) ────────────────────────── */
+html.con-login, html.con-login body { overflow: hidden; }
+.login {
+  position: fixed; inset: 0; z-index: 2000;
+  display: flex; align-items: center; justify-content: center;
+  padding: var(--gut);
+  background: var(--bg);
+}
+.login__form {
+  width: 100%; max-width: 380px;
+  display: flex; flex-direction: column;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--r-lg);
+  padding: clamp(24px, 4vw, 38px);
+}
+.login__brand { display: flex; align-items: center; gap: 12px; margin-bottom: clamp(22px, 4vw, 30px); }
+.login__mark {
+  width: 34px; height: 34px; flex: none;
+  border-radius: var(--r-sm);
+  background: var(--accent);
+}
+.login__brandtext { display: flex; flex-direction: column; line-height: 1.25; }
+.login__brandtext strong {
+  font-size: 14px; font-weight: 700; letter-spacing: .02em; color: var(--text);
+}
+.login__brandtext span {
+  font-family: var(--font-mono); font-size: 10.5px; text-transform: uppercase;
+  letter-spacing: .16em; color: var(--text-3);
+}
+.login__field { display: flex; flex-direction: column; gap: 6px; margin-bottom: 14px; }
+.login__field label {
+  font-family: var(--font-mono); font-size: 10.5px; text-transform: uppercase;
+  letter-spacing: .14em; color: var(--text-3);
+}
+.login__input {
+  width: 100%; box-sizing: border-box;
+  padding: 12px 14px;
+  background: var(--bg);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--r-md);
+  color: var(--text); font-size: 15px;
+  outline: none;
+  transition: border-color var(--t-fast) var(--ease-out);
+}
+.login__input:focus { border-color: var(--accent); }
+.login__btn {
+  margin-top: 6px;
+  padding: 13px 16px;
+  background: var(--accent); color: #101314;
+  border: none; border-radius: var(--r-md);
+  font-family: var(--font-mono); font-size: 12px; font-weight: 700;
+  text-transform: uppercase; letter-spacing: .12em;
+  cursor: pointer;
+  transition: filter var(--t-fast) var(--ease-out);
+}
+.login__btn:hover { filter: brightness(1.06); }
+.login__btn:disabled { opacity: .6; cursor: default; }
+.login__err { min-height: 18px; margin: 10px 0 0; font-size: 13px; color: #f0574a; }
+.login__nota {
+  margin: 16px 0 0; padding-top: 16px;
+  border-top: 1px solid var(--border);
+  font-size: 12px; color: var(--text-3); line-height: 1.5;
+}
