@@ -94,9 +94,15 @@ const NAV_CORTO = {
   inventario: 'Inventario', texa: 'Texa', ajustes: 'Ajustes',
 };
 
+// Secciones que no se muestran en la barra superior (siguen accesibles por sus
+// enlaces: p. ej. Clima se abre desde los chips del tiempo).
+const NAV_OCULTAR = new Set(['clima', 'empresa', 'inventario']);
+const NAV_OCULTAR_NOMBRE = new Set(['Monigote Produce']);
+
 function construirNav() {
-  // Pestañas horizontales: todas las categorías a lo largo (envuelven si no caben).
+  // Pestañas horizontales: las categorías visibles a lo largo (envuelven si no caben).
   for (const s of SECCIONES) {
+    if (NAV_OCULTAR.has(s.id) || NAV_OCULTAR_NOMBRE.has(s.nombre)) continue;
     dom.nav.append(el('a', {
       class: 'nav__item',
       href: `#/${s.id}`,
