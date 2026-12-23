@@ -116,7 +116,16 @@ function construirNav() {
 
 function marcarActivo(id) {
   const items = dom.nav.querySelectorAll('.nav__item');
-  items.forEach((n) => n.classList.toggle('is-active', n.dataset.sec === id));
+  let activo = null;
+  items.forEach((n) => {
+    const on = n.dataset.sec === id;
+    n.classList.toggle('is-active', on);
+    if (on) activo = n;
+  });
+  // En teléfono el nav es una sola fila deslizable: dejar la activa a la vista.
+  if (activo && window.matchMedia('(max-width: 620px)').matches) {
+    activo.scrollIntoView({ block: 'nearest', inline: 'center', behavior: 'smooth' });
+  }
 }
 
 /* ─── Clima en la barra superior ──────────────────────────────────── */
