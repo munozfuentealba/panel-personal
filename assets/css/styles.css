@@ -799,6 +799,30 @@ h1, h2, h3, h4 { font-weight: 600; line-height: 1.25; letter-spacing: -.015em; }
   .colhead { padding: var(--sp-5) var(--sp-4) 0; }
 }
 
+/* ── Teléfono: zonas seguras del iPhone (notch / barra inferior) ──
+   Con viewport-fit=cover la app instalada ocupa toda la pantalla; estos
+   env() valen 0 donde no aplican, así que no afectan a escritorio. */
+.topnav { padding-top: env(safe-area-inset-top); }
+.topnav__bar { padding-left: max(var(--gut), env(safe-area-inset-left));
+               padding-right: max(var(--gut), env(safe-area-inset-right)); }
+body { padding-bottom: env(safe-area-inset-bottom); }
+
+/* ── Teléfono: navegación en UNA sola fila deslizable (más compacta y
+   "app"); la pestaña activa se centra sola vía JS. ── */
+@media (max-width: 620px) {
+  .topnav__tabs {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scrollbar-width: none;
+    -webkit-overflow-scrolling: touch;
+    scroll-snap-type: x proximity;
+    padding-left: max(var(--sp-4), env(safe-area-inset-left));
+    padding-right: max(var(--sp-4), env(safe-area-inset-right));
+  }
+  .topnav__tabs .nav__item { scroll-snap-align: center; padding: 10px 13px; }
+}
+
 /* Encabezado de sección estilo VOLTA: etiqueta mono con nº coral + regla larga,
    luego título grotesco y lede en fila (horizontal). */
 .section-head {
