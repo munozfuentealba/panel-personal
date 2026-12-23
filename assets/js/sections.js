@@ -8,6 +8,7 @@
 import { el, icon, clp, num, compact, pct, fecha, relativo, hoyISO, toast } from './utils.js';
 import { datos, guardar, uid, exportar, reiniciar, importar, origen, exportarParaRepo, sync, syncConfig, configurarSync } from './store.js';
 import { correoSesion, cerrarSesion } from './auth.js';
+import { fraseDelDia, discoDelDia, enlaceAppleMusic } from './diario.js';
 import * as R from './backup.js';
 import { wmoIcono, wmoTexto, CIUDADES } from './weather.js';
 import {
@@ -221,8 +222,33 @@ export function resumen(ctx) {
         el('div', { class: 'list__meta' }, 'Define una meta de ahorro en Finanzas Personales para ver tu avance.'),
       ]);
 
+  // Frase sabia del día (Biblia o figura histórica).
+  const fr = fraseDelDia();
+  const cFrase = el('section', { class: 'card frase-dia b4' }, [
+    el('p', { class: 'frase-dia__lab' }, 'Frase del día'),
+    el('blockquote', { class: 'frase-dia__texto' }, `“${fr.t}”`),
+    el('cite', { class: 'frase-dia__autor' }, fr.a),
+  ]);
+
+  // Disco del día (recomendación que rota cada 24 h).
+  const dd = discoDelDia();
+  const cDisco = card('Disco del día', [
+    el('div', { class: 'disco' }, [
+      el('div', { class: 'disco__art' }, [icon('i-musica')]),
+      el('div', { class: 'disco__info' }, [
+        el('div', { class: 'disco__album' }, dd.album),
+        el('div', { class: 'disco__artista' }, `${dd.artista} · ${dd.anio}`),
+        el('span', { class: 'tag disco__genero' }, dd.genero),
+        el('p', { class: 'disco__nota' }, dd.nota),
+        el('a', { class: 'disco__link', href: enlaceAppleMusic(dd), target: '_blank', rel: 'noopener' }, 'Escuchar en Apple Music ↗'),
+      ]),
+    ]),
+  ]);
+
   const bento = el('div', { class: 'bento' }, [
     portada,
+    cFrase,
+    span(cDisco, 'b2'),
     span(climaA, 'b2'), span(climaB, 'b2'),
     span(cProximos, 'b2'), span(cAhorro, 'b2'),
   ]);
@@ -463,7 +489,13 @@ function tarjetaCredito(cr, ctx) {
     return ['Por vencer', 'tag--warn'];
   };
 
-  let pagina = 1;
+  // La lista arranca en la página de la última cuota pagada (o la próxima a pagar).
+  const _ord = [...cr.cuotas].sort((a, b) => a.n - b.n);
+  const _anclaN = pagadas.length
+    ? Math.max(...pagadas.map((c) => c.n))
+    : (proxima ? proxima.n : _ord[0].n);
+  const _idx = Math.max(0, _ord.findIndex((c) => c.n === _anclaN));
+  let pagina = Math.floor(_idx / POR_PAGINA) + 1;
   const listaHost = el('div');
   function pintarCuotas() {
     const orden = [...cr.cuotas].sort((a, b) => a.n - b.n);
