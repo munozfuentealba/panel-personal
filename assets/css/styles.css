@@ -2409,3 +2409,45 @@ html.con-login, html.con-login body { overflow: hidden; }
   border-top: 1px solid var(--border);
   font-size: 12px; color: var(--text-3); line-height: 1.5;
 }
+
+/* ─── Frase del día ──────────────────────────────────────────────── */
+.frase-dia {
+  display: flex; flex-direction: column; gap: 14px;
+  justify-content: center;
+}
+.frase-dia__lab {
+  margin: 0;
+  font-family: var(--font-mono); font-size: 10.5px; text-transform: uppercase;
+  letter-spacing: .18em; color: var(--accent);
+}
+.frase-dia__texto {
+  margin: 0; border: 0; padding: 0;
+  font-size: clamp(20px, 2.6vw, 30px); font-weight: 500; line-height: 1.32;
+  letter-spacing: -.01em; color: var(--text);
+  max-width: 48ch;
+}
+.frase-dia__autor {
+  font-family: var(--font-mono); font-size: 12px; font-style: normal;
+  text-transform: uppercase; letter-spacing: .08em; color: var(--text-3);
+}
+
+/* ─── Disco del día ──────────────────────────────────────────────── */
+.disco { display: flex; gap: 14px; align-items: flex-start; }
+.disco__art {
+  flex: none; width: 52px; height: 52px;
+  display: flex; align-items: center; justify-content: center;
+  border-radius: var(--r-md);
+  background: var(--accent-soft); color: var(--accent);
+  border: 1px solid var(--border);
+}
+.disco__art .icon { width: 26px; height: 26px; }
+.disco__info { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+.disco__album { font-size: 16px; font-weight: 700; color: var(--text); line-height: 1.25; }
+.disco__artista { font-size: 13px; color: var(--text-2); }
+.disco__genero { align-self: flex-start; margin: 4px 0 2px; }
+.disco__nota { margin: 2px 0 6px; font-size: 13px; color: var(--text-2); line-height: 1.45; }
+.disco__link {
+  font-family: var(--font-mono); font-size: 11px; text-transform: uppercase;
+  letter-spacing: .08em; color: var(--accent); text-decoration: none;
+}
+.disco__link:hover { text-decoration: underline; }
