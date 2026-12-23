@@ -111,3 +111,27 @@ export function enlaceAppleMusic(disco) {
   const q = encodeURIComponent(`${disco.artista} ${disco.album}`);
   return `https://music.apple.com/search?term=${q}`;
 }
+
+/**
+ * Trae la carátula y el enlace directo del álbum desde la API pública de iTunes
+ * (sin login, con CORS abierto). Devuelve {artwork, url} o null si falla.
+ */
+export async function infoAlbumApple(disco) {
+  try {
+    const term = encodeURIComponent(`${disco.artista} ${disco.album}`);
+    const r = await fetch(
+      `https://itunes.apple.com/search?term=${term}&entity=album&limit=1`,
+      { cache: 'force-cache' },
+    );
+    if (!r.ok) return null;
+    const d = await r.json();
+    const a = (d.results || [])[0];
+    if (!a) return null;
+    return {
+      artwork: (a.artworkUrl100 || '').replace('100x100bb', '512x512bb') || null,
+      url: a.collectionViewUrl || enlaceAppleMusic(disco),
+    };
+  } catch {
+    return null;
+  }
+}

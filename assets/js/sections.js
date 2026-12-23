@@ -8,7 +8,7 @@
 import { el, icon, clp, num, compact, pct, fecha, relativo, hoyISO, toast } from './utils.js';
 import { datos, guardar, uid, exportar, reiniciar, importar, origen, exportarParaRepo, sync, syncConfig, configurarSync } from './store.js';
 import { correoSesion, cerrarSesion } from './auth.js';
-import { fraseDelDia, discoDelDia, enlaceAppleMusic } from './diario.js';
+import { fraseDelDia, discoDelDia, enlaceAppleMusic, infoAlbumApple } from './diario.js';
 import * as R from './backup.js';
 import { wmoIcono, wmoTexto, CIUDADES } from './weather.js';
 import {
@@ -232,18 +232,30 @@ export function resumen(ctx) {
 
   // Disco del día (recomendación que rota cada 24 h).
   const dd = discoDelDia();
+  const discoCover = el('img', { class: 'disco__cover', alt: `Carátula de ${dd.album}` });
+  const discoArt = el('div', { class: 'disco__art' }, [icon('i-musica'), discoCover]);
+  const discoLink = el('a', { class: 'disco__link', href: enlaceAppleMusic(dd), target: '_blank', rel: 'noopener' }, 'Escuchar en Apple Music ↗');
   const cDisco = card('Disco del día', [
     el('div', { class: 'disco' }, [
-      el('div', { class: 'disco__art' }, [icon('i-musica')]),
+      discoArt,
       el('div', { class: 'disco__info' }, [
         el('div', { class: 'disco__album' }, dd.album),
         el('div', { class: 'disco__artista' }, `${dd.artista} · ${dd.anio}`),
         el('span', { class: 'tag disco__genero' }, dd.genero),
         el('p', { class: 'disco__nota' }, dd.nota),
-        el('a', { class: 'disco__link', href: enlaceAppleMusic(dd), target: '_blank', rel: 'noopener' }, 'Escuchar en Apple Music ↗'),
+        discoLink,
       ]),
     ]),
   ]);
+  // Carátula real + enlace directo desde la API pública de iTunes (asíncrono).
+  infoAlbumApple(dd).then((info) => {
+    if (!info) return;
+    if (info.url) discoLink.href = info.url;
+    if (info.artwork) {
+      discoCover.addEventListener('load', () => discoArt.classList.add('con-caratula'));
+      discoCover.src = info.artwork;
+    }
+  });
 
   const bento = el('div', { class: 'bento' }, [
     portada,
